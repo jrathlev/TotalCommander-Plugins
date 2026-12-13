@@ -70,7 +70,7 @@ object ListFindDialog: TListFindDialog
     Top = 35
     Width = 356
     Height = 21
-    DropDownCount = 15
+    DropDownCount = 25
     TabOrder = 2
   end
 end

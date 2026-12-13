@@ -163,6 +163,7 @@ begin
     if not cbBackwards.Checked then include(SearchOptions,frDown);
     SearchString:=edFindText.Text;
     AddToHistory (edFindText.Items,SearchString,edFindText.DropDownCount);
+    SaveHistory;
     end;
   end;
 

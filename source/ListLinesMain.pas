@@ -16,7 +16,7 @@
 
    April 2026
 
-   last modified: May 2026
+   last modified: June 2026
    *)
 
 unit ListLinesMain;
@@ -84,7 +84,7 @@ var
   ListerIniName : string = '';
   MaxSize : integer = 8*1024*1024;
   IncludeExt : string = 'pas|asm|a51|h|cpp|log';
-  ExcludeExt : string = 'rtf|doc';
+  ExcludeExt : string = 'rtf|chm|doc';
   UseInclude : boolean = false;
 
 implementation
@@ -100,6 +100,8 @@ const
   IniSize = 'MaxSize';
   IniIncl = 'Include';
   IniUse  = 'UseInclude';
+
+  ChmHeader : AnsiString = 'ITSF'+#3;
 
 procedure TLinkMemo.DoScroll(var Message: TMessage);
 var
@@ -290,7 +292,7 @@ function SearchMemo(Memo: TMemo; const SearchString : String;
                     Reverse : boolean = false) : Boolean;
 var
   Buffer, P : PChar;
-  Size,no,nl : integer;
+  Size : integer;
 
   function FindOptionsToSearchOptions (FOptions : TFindOptions) : TStringSearchOptions;
   begin
@@ -567,7 +569,7 @@ begin
   if not Result then begin
     Result:=IsUTF8String(RawByteString(buf));
     if Result then enc:=TEncoding.UTF8
-    else if (n>10) then begin
+    else if (n>10) and not CompareMem(@buf[0],@ChmHeader[1],length(ChmHeader)) then begin
       k:=0;
       for i:=0 to n-1 do if (buf[i]>=#$80) and (buf[i]<#$A0) then inc(k);
       if k>0 then begin

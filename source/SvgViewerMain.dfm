@@ -13,6 +13,9 @@ object frmMain: TfrmMain
   KeyPreview = True
   OldCreateOrder = False
   OnKeyDown = FormKeyDown
+  DesignSize = (
+    496
+    473)
   PixelsPerInch = 96
   TextHeight = 13
   object imgSvg: TSVGIconImage
@@ -22,5 +25,20 @@ object frmMain: TfrmMain
     Height = 473
     AutoSize = False
     Align = alClient
+  end
+  object laError: TLabel
+    Left = 10
+    Top = 20
+    Width = 476
+    Height = 76
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    AutoSize = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clRed
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    WordWrap = True
   end
 end

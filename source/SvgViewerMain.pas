@@ -16,7 +16,7 @@
 
    April 2026
 
-   last modified: June 2026
+   last modified: December 2026
    *)
 
 unit SvgViewerMain;
@@ -25,11 +25,12 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, SVGIconImage;
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, SVGIconImage, Vcl.StdCtrls;
 
 type
   TfrmMain = class(TForm)
     imgSvg: TSVGIconImage;
+    laError: TLabel;
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private-Deklarationen }
@@ -107,7 +108,12 @@ begin
         BorderStyle:=bsNone;
         Visible:=true;
         FFilename:=AFilename;
-        imgSvg.LoadFromFile(AFilename);
+        laError.Caption:='';
+        try
+          imgSvg.LoadFromFile(AFilename);
+        except
+          on E: Exception do laError.Caption:=E.Message;
+          end;
         end;
       Result:=frmMain.Handle;
       SetWindowLongPtr(Result, GWLP_USERDATA, LONG_PTR(frmMain));
