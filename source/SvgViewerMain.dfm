@@ -22,7 +22,7 @@ object frmMain: TfrmMain
     Left = 0
     Top = 0
     Width = 496
-    Height = 473
+    Height = 442
     AutoSize = False
     Align = alClient
   end
@@ -40,5 +40,23 @@ object frmMain: TfrmMain
     Font.Style = [fsBold]
     ParentFont = False
     WordWrap = True
+  end
+  object paStatus: TPanel
+    Left = 0
+    Top = 442
+    Width = 496
+    Height = 31
+    Align = alBottom
+    BevelOuter = bvNone
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    ExplicitLeft = 35
+    ExplicitTop = 415
+    ExplicitWidth = 106
   end
 end

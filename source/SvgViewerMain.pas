@@ -25,12 +25,14 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, SVGIconImage, Vcl.StdCtrls;
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, SVGIconImage, Vcl.StdCtrls,
+  Vcl.ComCtrls;
 
 type
   TfrmMain = class(TForm)
     imgSvg: TSVGIconImage;
     laError: TLabel;
+    paStatus: TPanel;
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private-Deklarationen }
@@ -109,8 +111,10 @@ begin
         Visible:=true;
         FFilename:=AFilename;
         laError.Caption:='';
+        paStatus.Caption:='';
         try
           imgSvg.LoadFromFile(AFilename);
+          paStatus.Caption:=IntToStr(round(imgSVG.SVG.Width))+' x '+IntToStr(round(imgSVG.SVG.Height));
         except
           on E: Exception do laError.Caption:=E.Message;
           end;
